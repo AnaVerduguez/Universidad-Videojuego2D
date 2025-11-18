@@ -1,0 +1,15 @@
+[gd_resource type="CanvasItemMaterial" load_steps=2 format=3]
+
+[sub_resource type="Shader" id="Shader_tint"]
+code = "shader_type canvas_item;
+
+uniform vec4 modulate_color : source_color = vec4(0.3, 0.1, 0.4, 1.0);
+
+void fragment() {
+	vec4 tex_color = texture(TEXTURE, UV);
+	COLOR = tex_color * modulate_color;
+}
+"
+
+[resource]
+shader = SubResource("Shader_tint")

@@ -1,0 +1,83 @@
+[gd_scene load_steps=7 format=3 uid="uid://b53f2140eokmu"]
+
+[ext_resource type="Theme" path="res://assets/ui_theme.tres" id="1"]
+[ext_resource type="Script" uid="uid://dsvjjphyixuqd" path="res://src/UserInterface/UserInterface.gd" id="2"]
+[ext_resource type="PackedScene" path="res://src/UserInterface/Title.tscn" id="3"]
+[ext_resource type="PackedScene" uid="uid://bf8f1k3bon7yl" path="res://src/UserInterface/RetryButton.tscn" id="4"]
+[ext_resource type="PackedScene" uid="uid://d480j24lbe87" path="res://src/UserInterface/SceneChangeButton.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://src/UserInterface/QuitButton.tscn" id="6"]
+
+[node name="UserInterface" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1")
+script = ExtResource("2")
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -81.0
+offset_bottom = 24.0
+grow_horizontal = 0
+text = "Puntuacion: %s"
+
+[node name="PauseOverlay" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.321569)
+
+[node name="Title" parent="PauseOverlay" instance=ExtResource("3")]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -180.0
+offset_right = 100.0
+offset_bottom = -140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 60
+text = "Pausa"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PauseMenu" type="VBoxContainer" parent="PauseOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -100.0
+offset_right = 150.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RetryButton2" parent="PauseOverlay/PauseMenu" instance=ExtResource("4")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+
+[node name="MainScreenButton" parent="PauseOverlay/PauseMenu" instance=ExtResource("5")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Volver al menu"
+next_scene_path = "res://src/Screens/MainScreen.tscn"
+
+[node name="QuitButton" parent="PauseOverlay/PauseMenu" instance=ExtResource("6")]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24

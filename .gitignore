@@ -1,0 +1,18 @@
+# Godot 4+ - archivos específicos
+.godot/
+
+# Godot - archivos generados automáticamente
+*.import
+*.translation
+export.cfg
+export_presets.cfg
+
+# Traducciones importadas (generadas automáticamente desde archivos CSV)
+*.translation
+
+# Archivos del sistema y herramientas
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
